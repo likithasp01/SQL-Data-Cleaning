@@ -1,12 +1,14 @@
 # Cafe Sales Data Cleaning Project (SQL)
 
-## Overview
+## Problem Statement
 
-This project focuses on cleaning and preparing a cafe sales dataset using SQL. The dataset contains transaction records, product information, payment methods, locations, and sales data. The goal is to transform raw data into a clean and reliable dataset suitable for analysis and reporting.
+Raw transactional data often contains inconsistencies, missing values, invalid entries, and formatting issues that can impact the accuracy of business analysis. This project focuses on cleaning and preparing a cafe sales dataset using SQL to create a reliable and analysis-ready dataset for reporting and future analytics.
 
-## Dataset Information
+---
 
-The dataset contains 10,000 transaction records with the following fields:
+## Dataset
+
+The dataset contains **10,000 cafe transaction records** with the following information:
 
 * Transaction ID
 * Item
@@ -17,106 +19,55 @@ The dataset contains 10,000 transaction records with the following fields:
 * Location
 * Transaction Date
 
-## Project Objectives
-
-* Create a staging table for data cleaning.
-* Standardize column names.
-* Remove inconsistencies in the dataset.
-* Handle missing and invalid values.
-* Convert data types appropriately.
-* Validate calculated fields.
-* Prepare the dataset for exploratory data analysis (EDA).
+---
 
 ## Tools Used
 
-* MySQL
-* SQL
-* CSV Dataset
+* **MySQL**
+* **SQL**
+* **CSV Dataset**
 
-## Files Included
+---
 
-```text
-Cafe-SQL-Data-Cleaning/
-│
-├── cafe.csv
-├── SQL Cleaning Cafe Datasets.sql
-└── README.md
-```
+## Process
 
-## Data Cleaning Steps
+###  Data Collection
 
-### 1. Created Staging Table
+* Imported the cafe sales dataset into MySQL.
 
-A staging table was created to preserve the original dataset.
+###  Data Cleaning
 
-```sql
-CREATE TABLE cafe_staging
-LIKE cafe;
-```
+* Created a staging table to preserve the original dataset.
+* Renamed columns for consistency and readability.
+* Trimmed unwanted spaces from text fields.
+* Identified duplicate records using window functions.
+* Replaced invalid values such as **ERROR**, **UNKNOWN**, and **N/A** with appropriate NULL values.
+* Converted columns to appropriate data types.
+* Standardized transaction date formats.
+* Validated calculated fields to ensure data accuracy.
 
-### 2. Copied Raw Data
+###  Data Validation
 
-```sql
-INSERT INTO cafe_staging
-SELECT * FROM cafe;
-```
+* Verified that:
 
-### 3. Renamed Columns
+  * **Quantity × Price = Total Spent**
+* Identified inconsistent records requiring further review.
 
-Renamed columns for easier querying and consistency.
+### Final Dataset Preparation
 
-Examples:
+* Produced a clean, standardized dataset ready for exploratory data analysis (EDA), reporting, and dashboard development.
 
-* Transaction ID → transaction_id
-* Transaction Date → transaction_date
-* Price Per Unit → price
-* Total Spent → total_spent
+---
 
-### 4. Checked for Duplicate Records
+## Key Findings
 
-Used the ROW_NUMBER() window function to identify potential duplicates.
+* Identified and corrected inconsistent data entries.
+* Improved data quality by standardizing formats and handling invalid values.
+* Ensured numerical calculations matched recorded transaction totals.
+* Prepared a reliable dataset suitable for business analysis and visualization.
+* Established a structured SQL data-cleaning workflow applicable to real-world datasets.
 
-### 5. Trimmed Unwanted Spaces
-
-```sql
-UPDATE cafe_staging
-SET Item = TRIM(Item);
-```
-
-### 6. Handled Invalid Values
-
-Replaced values such as:
-
-* ERROR
-* UNKNOWN
-* N/A
-
-with NULL values where appropriate.
-
-### 7. Converted Data Types
-
-Converted:
-
-* total_spent → DOUBLE
-* transaction_date → DATE
-
-### 8. Standardized Date Format
-
-```sql
-UPDATE cafe_staging
-SET transaction_date =
-STR_TO_DATE(transaction_date,'%Y-%m-%d');
-```
-
-### 9. Data Validation
-
-Verified that:
-
-```sql
-Quantity × Price = Total Spent
-```
-
-to identify inconsistent records.
+---
 
 ## SQL Concepts Demonstrated
 
@@ -133,18 +84,5 @@ to identify inconsistent records.
 * Data Type Conversion
 * Data Validation
 
-## Key Learning Outcomes
-
-* Real-world data cleaning workflow
-* Data quality assessment
-* SQL data transformation techniques
-* Data preparation for analytics projects
-
-## Future Improvements
-
-* Remove duplicate records automatically.
-* Build exploratory data analysis queries.
-* Create SQL views for reporting.
-* Connect dataset to Power BI for visualization.
-
+---
 
